@@ -1,18 +1,8 @@
-"""Part 3.1: Create the Reliable Rentals SQLite database schema using embedded SQL.
-
-Implements all five 3NF relations, primary keys, foreign keys, alternate keys,
-required-data (NOT NULL) constraints, domain (CHECK) constraints, and business-rule
-triggers identified in Part 2.
-"""
-
-from __future__ import annotations
-
-import argparse
-from contextlib import closing
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
-DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "reliable_rentals.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "reliable_rentals.db"
 
 DROP_SQL = """
 DROP TRIGGER IF EXISTS trg_hire_no_overlap_update;
@@ -101,8 +91,7 @@ CREATE TABLE Staff (
         ON UPDATE CASCADE
 );
 
--- Business-rule triggers (SQLite CHECK constraints cannot call date('now') or query other rows)
-
+-- Enforce date of birth < today and no overlapping rentals for the same vehicle
 CREATE TRIGGER trg_client_dob_insert
 BEFORE INSERT ON Client
 FOR EACH ROW
@@ -166,15 +155,13 @@ END;
 """
 
 
-def get_connection(db_path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
-    """Open a SQLite connection with foreign key enforcement enabled."""
+def get_connection(db_path=DB_PATH):
     conn = sqlite3.connect(db_path)
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
 
-def create_schema(db_path: Path | str = DEFAULT_DB_PATH, reset: bool = True) -> None:
-    """Create the Reliable Rentals database schema in SQLite."""
+def create_schema(db_path=DB_PATH, reset=True):
     with closing(get_connection(db_path)) as conn:
         if reset:
             conn.executescript(DROP_SQL)
@@ -182,8 +169,7 @@ def create_schema(db_path: Path | str = DEFAULT_DB_PATH, reset: bool = True) -> 
         conn.commit()
 
 
-def verify_schema(db_path: Path | str = DEFAULT_DB_PATH) -> None:
-    """Print tables, columns, foreign keys, unique indexes, and triggers."""
+def verify_schema(db_path=DB_PATH):
     with closing(get_connection(db_path)) as conn:
         cursor = conn.cursor()
 
@@ -199,7 +185,7 @@ def verify_schema(db_path: Path | str = DEFAULT_DB_PATH) -> None:
         for table in tables:
             print(f"=== {table} ===")
             cols = cursor.execute(f"PRAGMA table_info({table});").fetchall()
-            for cid, name, col_type, notnull, dflt, pk in cols:
+            for _, name, col_type, notnull, _, pk in cols:
                 flags = []
                 if pk:
                     flags.append("PK")
@@ -217,7 +203,7 @@ def verify_schema(db_path: Path | str = DEFAULT_DB_PATH) -> None:
                 )
 
             indexes = cursor.execute(f"PRAGMA index_list({table});").fetchall()
-            for _, idx_name, is_unique, origin, _ in indexes:
+            for _, idx_name, _, origin, _ in indexes:
                 if origin == "u":
                     idx_cols = [
                         r[2]
@@ -234,26 +220,6 @@ def verify_schema(db_path: Path | str = DEFAULT_DB_PATH) -> None:
             print(f"  - {name} (on {tbl_name})")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Create and verify the Reliable Rentals SQLite schema."
-    )
-    parser.add_argument(
-        "--db",
-        type=Path,
-        default=DEFAULT_DB_PATH,
-        help="Path to the SQLite database file (default: reliable_rentals.db)",
-    )
-    parser.add_argument(
-        "--no-reset",
-        action="store_true",
-        help="Do not drop existing tables before creating the schema.",
-    )
-    args = parser.parse_args()
-
-    create_schema(db_path=args.db, reset=not args.no_reset)
-    verify_schema(db_path=args.db)
-
-
 if __name__ == "__main__":
-    main()
+    create_schema()
+    verify_schema()
