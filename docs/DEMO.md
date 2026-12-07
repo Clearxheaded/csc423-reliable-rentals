@@ -47,7 +47,7 @@ The demo invokes the five functions in `queries.py` in the original order of Par
 
 The assignment requires screenshots of database contents for each implementation portion and corresponding contents queries in the code. Screenshot mode prepares sections sequentially. For each section `src/demo.py` clears the terminal with ANSI escape sequences, displays the relevant evidence, prints the intended relative screenshot path, and pauses for Enter. The program does not capture or write an image file; the operator captures it manually before advancing. On macOS, a region or window capture can be made with the native screenshot shortcut. Full-screen use or a smaller terminal font may be needed for wide relations. Approximately 140 columns are recommended as a starting point; actual visibility depends on terminal dimensions and font size.
 
-### 5.1. Expected screenshot inventory
+### 5.1. Demonstration screenshot inventory
 
 | Stage | Evidence | Path relative to repository root |
 |---|---|---|
@@ -65,11 +65,11 @@ The assignment requires screenshots of database contents for each implementation
 | Queries | Transaction 4 | `REPORTS/screenshots/queries/query4.png` |
 | Queries | Transaction 5 | `REPORTS/screenshots/queries/query5.png` |
 
-There are thirteen planned sections and prompts. The schema-only, population-only and queries-only modes provide two, six and five prompts respectively. If a view does not fit legibly in one screenshot, additional captures may be required. The objective is readable evidence, not an inflexible image count.
+There are thirteen demonstration sections and prompts: two for schema, six for population and five for queries. All thirteen original screenshots were captured. The compact schema screenshot is supplemented by nine terminal-style source renderings in `REPORTS/screenshots/schema/`: `structure_verbatim_schema_01.png` through `structure_verbatim_schema_07.png` reproduce `sql/schema.sql`, and `structure_verbatim_triggers_01.png` through `structure_verbatim_triggers_02.png` reproduce `sql/triggers.sql`. These images show the verbatim SQL source, not additional captures of program execution. They do not introduce new prompts.
 
 ### 5.2. Screenshot storage and submission
 
-Screenshots reside under `REPORTS/screenshots/`, not under `docs/`, because they are supporting submission evidence rather than technical design documents. The final report will incorporate these images with their associated implementation steps and corresponding code. The relative paths above define the expected locations, not a claim that images have already been captured. Actual captures and final PDF assembly remain submission tasks.
+All 22 evidence images reside under `REPORTS/screenshots/`, not under `docs/`. The final report includes the thirteen original demonstration screenshots as Figures 1–13 and the nine supplemental SQL-source images as Figures 1a–1i, immediately after the compact schema view. The original screenshots and their paths remain unchanged.
 
 ## 6. Database inspection
 
@@ -93,11 +93,11 @@ Tabular presentation derives column widths from headers and returned values. SQL
 
 The demonstration establishes that the implemented workflow executes and presents actual results. Tests separately verify requirements, including rejection of invalid data and behavior at boundaries. They are not automatically executed as part of the demonstration. Successful execution does not establish exhaustive correctness.
 
-The complete uninterrupted demonstration was executed successfully on the local macOS environment (Python 3.9.6, SQLite 3.51.0, macOS 26.5.2). Its supplied terminal output showed the expected objects, 26 sample tuples and the expected five query results. The full suite also passed locally, as reported by the operator. Screenshot-mode prompts are covered separately by automated tests; actual image capture and visual legibility have not yet been confirmed.
+The complete uninterrupted demonstration was executed successfully on the local macOS environment (Python 3.9.6, SQLite 3.51.0, macOS 26.5.2). Its supplied terminal output showed the expected objects, 26 sample tuples and the expected five query results. The full suite also passed locally, as reported by the operator. Screenshot-mode prompts are covered separately by automated tests. The thirteen actual screenshots were captured and reviewed for legibility; the nine supplemental source renderings provide additional schema detail.
 
 ## 9. Scope limitations
 
-Persistent operational data, interactive data entry, arbitrary SQL execution, graphical interfaces, automated screenshot capture, production deployment, migration and recovery are not required. No infrastructure for these tasks is added. The report should show the actual output of the implemented demonstration and identify the history interpretation and other limitations where relevant.
+Persistent operational data, interactive data entry, arbitrary SQL execution, graphical interfaces, automated screenshot capture, production deployment, migration and recovery are not required. No infrastructure for these tasks is added. The report shows the actual output of the implemented demonstration, supplements the compact schema view with verbatim SQL-source images, and identifies the history interpretation and other limitations where relevant.
 
 ## Conclusion
 
