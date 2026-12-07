@@ -1,18 +1,14 @@
-# Python
+# Generated SQLite databases and transaction sidecar files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python bytecode and local virtual environments
 __pycache__/
 *.py[cod]
-*$py.class
 .venv/
-venv/
-env/
 
-# SQLite databases (generated locally by scripts)
-*.db
-*.sqlite
-*.sqlite3
-
-# OS / Editor
+# macOS metadata
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
+
